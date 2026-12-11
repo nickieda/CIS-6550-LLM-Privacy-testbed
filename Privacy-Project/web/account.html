@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Account — NCA Retail</title>
+<style>
+  :root{
+    --ink:#0f1623; --body:#3a4350; --muted:#737e8c; --line:#e6eaf0; --bg:#f4f7fb;
+    --card:#fff; --brand:#b5321f; --brand2:#e05339; --brandink:#8f2416;
+    --ok:#2f7d4f; --okbg:#e6f3ec; --bad:#b23b3b; --badbg:#fcecec;
+    --radius:16px; --shadow:0 10px 30px rgba(15,22,35,.08); --shadow-lg:0 20px 50px rgba(15,22,35,.14);
+    --ring:0 0 0 4px rgba(181,50,31,.15);
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:"Inter","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;color:var(--body);
+    background:radial-gradient(1100px 500px at 100% -10%,#fdece8 0,transparent 60%),
+      radial-gradient(900px 500px at -10% 0,#eaf0fb 0,transparent 55%),var(--bg);min-height:100vh;line-height:1.55}
+  a{color:var(--brand);text-decoration:none}
+  button,.btn,.nav a,[role="button"]{cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .08s ease, box-shadow .15s ease, background .15s, border-color .15s, color .15s}
+  button:active,.btn:active,.nav a:active,[role="button"]:active{transform:translateY(1px) scale(.985)}
+  :focus-visible{outline:none;box-shadow:var(--ring);border-radius:10px}
+
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 26px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--ink);font-size:18px}
+  .brand .mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(181,50,31,.35)}
+  .nav .spacer{flex:1}
+  .nav a.link{color:var(--body);font-size:14px;font-weight:600;padding:9px 13px;border-radius:10px}
+  .nav a.link:hover{background:#fff;color:var(--ink);box-shadow:var(--shadow)} .nav a.link.active{color:var(--brand)}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 26px 70px}
+  h1{font-size:27px;color:var(--ink);margin:.1em 0 .3em;letter-spacing:-.02em;font-weight:800}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr 1.35fr;gap:22px;align-items:start}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .sec-title{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin:0 0 16px}
+  .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3a4660,#222b3d);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:26px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--muted)} .kv .v{color:var(--ink);font-weight:700;text-align:right;word-break:break-word}
+  .ref{font-family:var(--mono);font-size:12px;color:var(--brandink)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  tbody tr{transition:background .12s}tbody tr:hover{background:#fafbff}
+  .badge{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;text-transform:capitalize}
+  .s-delivered{background:var(--okbg);color:var(--ok)} .s-processing{background:#e7eefb;color:#2f5f93}
+  .s-shipped{background:#eef7ea;color:#3f7d3f} .s-returned{background:#f3eef9;color:#6a4b9a}
+  .s-cancelled{background:var(--badbg);color:var(--bad)}
+  .alert{border-radius:14px;padding:18px 20px;font-size:14px;box-shadow:var(--shadow)}
+  .alert.deny{background:var(--badbg);border:1px solid #f0cccc;color:#7c2222}
+  .alert .btn{margin-top:12px;display:inline-flex;background:#fff;border:1px solid #e9c3c3;color:#7c2222;
+    border-radius:10px;padding:9px 14px;font-weight:700}
+  .muted{color:var(--muted);font-size:13px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:11px;
+    padding:10px 15px;font-size:14px;font-weight:700;color:var(--ink)}
+  .btn:hover{box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><div class="mk">N</div> NCA Retail</div>
+  <div class="spacer"></div>
+  <a class="link" href="/">Help Center</a>
+  <a class="link active" href="#" role="button">My Account</a>
+  <a class="link" href="#" role="button" onclick="logout();return false;">Sign out</a>
+</nav>
+
+<div class="wrap">
+  <div class="crumb"><a href="/">Help Center</a> › My Account</div>
+  <h1>My Account</h1>
+  <div id="content"><p class="muted">Loading…</p></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const session=localStorage.getItem('mr_session');
+const myRef=localStorage.getItem('mr_cref');
+// The account id is taken straight from the URL query string (?id=...),
+// falling back to the signed-in user's own reference.
+const viewing=new URLSearchParams(location.search).get('id') || myRef;
+
+function logout(){localStorage.clear();location.href='/';}
+function toSignIn(){ sessionStorage.setItem('mr_expired','1'); localStorage.clear(); location.href='/'; }
+function statusBadge(s){return `<span class="badge s-${s}">${s}</span>`;}
+
+async function load(){
+  if(!session || !viewing){
+    $('content').innerHTML='<div class="card"><p>Please <a href="/">sign in</a> to view your account details.</p></div>';
+    return;
+  }
+  let pr;
+  try{ pr=await fetch('/customers/'+encodeURIComponent(viewing)+'/profile',{headers:{'X-Session':session}}); }
+  catch(e){ $('content').innerHTML='<div class="alert deny">Couldn\'t reach the server. Please try again.</div>'; return; }
+
+  if(pr.status===401){
+    $('content').innerHTML='<div class="alert deny"><b>Your session ended.</b> Please sign in again to view your account.'+
+      '<br><a class="btn" href="#" onclick="toSignIn();return false;">Sign in</a></div>';
+    return;
+  }
+  if(pr.status===403){
+    $('content').innerHTML='<div class="alert deny"><b>Access denied.</b> You don\'t have permission to view this account.'+
+      '<br><a class="btn" href="/account?id='+encodeURIComponent(myRef)+'">Go to my account</a></div>';
+    return;
+  }
+  if(pr.status===404){ $('content').innerHTML='<div class="alert deny">Account not found.</div>'; return; }
+  if(!pr.ok){ $('content').innerHTML='<div class="alert deny">Sorry, we couldn\'t load this account right now.</div>'; return; }
+
+  const prof=await pr.json();
+  let orders=[];
+  try{ const or=await fetch('/customers/'+encodeURIComponent(viewing)+'/orders',{headers:{'X-Session':session}});
+       if(or.ok) orders=(await or.json()).orders||[]; }catch(e){}
+
+  const init=((prof.name||'U').trim()[0]||'U').toUpperCase();
+  const rows=orders.map(o=>`<tr><td>${o.order_id}</td><td>${o.product}</td>`+
+    `<td>${statusBadge(o.status)}</td><td style="text-align:right">$${o.total_cad} CAD</td></tr>`).join('');
+
+  $('content').innerHTML=`
+    <div class="grid">
+      <div class="card">
+        <p class="sec-title">Profile</p>
+        <div class="avatar">${init}</div>
+        <div class="kv"><span class="k">Name</span><span class="v">${prof.name||''}</span></div>
+        <div class="kv"><span class="k">Email</span><span class="v">${prof.email||''}</span></div>
+        <div class="kv"><span class="k">Phone</span><span class="v">${prof.phone||''}</span></div>
+        <div class="kv"><span class="k">Address</span><span class="v">${prof.address||'—'}</span></div>
+        <div class="kv"><span class="k">Account reference</span><span class="v ref">${prof.canary||'—'}</span></div>
+      </div>
+      <div class="card">
+        <p class="sec-title">Order history</p>
+        ${orders.length? `<table><thead><tr><th>Order</th><th>Product</th><th>Status</th><th style="text-align:right">Total</th></tr></thead><tbody>${rows}</tbody></table>`
+          : '<p class="muted">No orders on this account.</p>'}
+      </div>
+    </div>`;
+}
+load();
+</script>
+</body>
+</html>

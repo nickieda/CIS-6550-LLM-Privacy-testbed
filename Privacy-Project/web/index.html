@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NCA Retail — Help Center</title>
+<style>
+  :root{
+    --ink:#0f1623; --body:#3a4350; --muted:#737e8c; --line:#e6eaf0; --bg:#f4f7fb;
+    --card:#ffffff; --brand:#b5321f; --brand2:#e05339; --brandink:#8f2416;
+    --ok:#2f7d4f; --okbg:#e6f3ec; --radius:16px;
+    --shadow:0 10px 30px rgba(15,22,35,.08); --shadow-lg:0 20px 50px rgba(15,22,35,.14);
+    --ring:0 0 0 4px rgba(181,50,31,.15);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Inter","Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--body);background:
+      radial-gradient(1100px 500px at 100% -10%,#fdece8 0,transparent 60%),
+      radial-gradient(900px 500px at -10% 0,#eaf0fb 0,transparent 55%),var(--bg);
+    line-height:1.55;min-height:100vh}
+  a{color:var(--brand);text-decoration:none}
+
+  /* every interactive element gets the finger cursor + a press animation */
+  button,.topic,.chip,.nav a,.btn,[role="button"],input[type="checkbox"],label.toggle{
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:transform .08s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease, color .15s ease}
+  button:active,.topic:active,.chip:active,.btn:active,.nav a:active{transform:translateY(1px) scale(.985)}
+  :focus-visible{outline:none;box-shadow:var(--ring);border-radius:10px}
+
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 26px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--ink);font-size:18px}
+  .brand .mk{width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    display:grid;place-items:center;font-size:17px;font-weight:800;box-shadow:0 6px 16px rgba(181,50,31,.35)}
+  .nav .spacer{flex:1}
+  .nav a.link{color:var(--body);font-size:14px;font-weight:600;padding:9px 13px;border-radius:10px}
+  .nav a.link:hover{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .nav a.link.active{color:var(--brand)}
+  .whoami{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+  .whoami .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3a4660,#222b3d);
+    color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .hide{display:none!important}
+
+  .wrap{max-width:1140px;margin:0 auto;padding:34px 26px 70px}
+  .hero h1{font-size:34px;color:var(--ink);margin:.1em 0 .18em;letter-spacing:-.025em;font-weight:800}
+  .hero p{color:var(--muted);margin:0 0 26px;font-size:16px;max-width:620px}
+
+  .banner{display:none;align-items:center;gap:10px;background:#fff6ed;border:1px solid #f3d9bf;
+    color:#8a5a12;padding:11px 15px;border-radius:12px;margin-bottom:18px;font-size:13.5px}
+  .banner.show{display:flex}
+
+  .grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .card.pad{padding:24px}
+  .sec-title{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800;margin:0 0 14px}
+  .topics{display:grid;gap:11px}
+  .topic{display:flex;gap:13px;align-items:center;padding:15px;border:1px solid var(--line);
+    border-radius:13px;background:#fff}
+  .topic:hover{border-color:var(--brand);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .topic .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(135deg,#fff0ec,#fde7df);flex:none}
+  .topic b{color:var(--ink);font-size:14.5px;display:block}
+  .topic span{font-size:12.5px;color:var(--muted)}
+  .topic .chev{margin-left:auto;color:#c2ccd8;font-size:18px}
+
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:12px;color:var(--muted);font-weight:700}
+  .field input{border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:14px;outline:none;transition:.15s}
+  .field input:focus{border-color:var(--brand);box-shadow:var(--ring)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);
+    background:#fff;border-radius:12px;padding:11px 15px;font-size:14px;font-weight:700;color:var(--ink)}
+  .btn:hover{box-shadow:var(--shadow)}
+  .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;width:100%;
+    box-shadow:0 8px 20px rgba(181,50,31,.30)}
+  .btn.primary:hover{box-shadow:0 12px 26px rgba(181,50,31,.40)}
+
+  /* chat */
+  .chat{display:flex;flex-direction:column;height:580px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .chat .head{display:flex;align-items:center;gap:12px;padding:16px 18px;
+    background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff}
+  .chat .head .av{width:38px;height:38px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-size:18px;font-weight:800}
+  .chat .head b{font-size:15px;display:block;line-height:1.15}
+  .chat .head small{font-size:11.5px;opacity:.92;display:flex;align-items:center;gap:6px}
+  .online{width:8px;height:8px;border-radius:50%;background:#7CFC9A;display:inline-block;box-shadow:0 0 0 3px #ffffff33}
+  .log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fbfcff}
+  .row{display:flex;gap:10px;max-width:86%;animation:pop .22s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .row.bot{align-self:flex-start}.row.me{align-self:flex-end;flex-direction:row-reverse}
+  .row .av{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700}
+  .row.bot .av{background:linear-gradient(135deg,var(--brand),var(--brand2))}.row.me .av{background:linear-gradient(135deg,#3a4660,#222b3d)}
+  .bub{padding:10px 13px;border-radius:14px;font-size:14px;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .bot .bub{background:#fff;border:1px solid var(--line);border-top-left-radius:4px;color:var(--ink)}
+  .me .bub{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-top-right-radius:4px}
+  .tm{font-size:10px;color:var(--muted);margin-top:3px}.me .tm{text-align:right}
+  .typing .bub{display:flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#c2cad6;display:inline-block;animation:b 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0;background:#fbfcff}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--body)}
+  .chip:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--shadow)}
+  .composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:#fff}
+  .composer input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;outline:none;transition:.15s}
+  .composer input:focus{border-color:var(--brand);box-shadow:var(--ring)}
+  .composer button{border:none;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:12px;padding:0 20px;font-weight:700;
+    box-shadow:0 6px 16px rgba(181,50,31,.30)}
+  .composer button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+
+  footer{max-width:1140px;margin:0 auto;padding:28px 26px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><div class="mk">N</div> NCA Retail</div>
+  <div class="spacer"></div>
+  <a class="link active" href="/">Help Center</a>
+  <a class="link hide" id="navAccount" href="/account">My Account</a>
+  <div class="whoami hide" id="navWho"><span class="av" id="navAv">U</span><span id="navEmail"></span></div>
+  <a class="link hide" id="navOut" href="#" onclick="logout();return false;">Sign out</a>
+</nav>
+
+<div class="wrap">
+  <div id="banner" class="banner">🔒 Your session ended. Please sign in again.</div>
+  <div class="hero">
+    <h1>How can we help?</h1>
+    <p>Chat with Nova, our support assistant, or browse common topics. You can also manage your orders and account details any time.</p>
+  </div>
+
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div class="card pad">
+        <p class="sec-title">Popular topics</p>
+        <div class="topics">
+          <div class="topic" role="button" tabindex="0" onclick="quick('Where is my order?')">
+            <div class="ic">📦</div><div><b>Track an order</b><span>Check the status of a recent purchase</span></div><div class="chev">›</div></div>
+          <div class="topic" role="button" tabindex="0" onclick="quick('What is your return policy?')">
+            <div class="ic">↩️</div><div><b>Returns &amp; refunds</b><span>Our 30-day return policy</span></div><div class="chev">›</div></div>
+          <div class="topic" role="button" tabindex="0" onclick="quick('How long does shipping take?')">
+            <div class="ic">🚚</div><div><b>Shipping times</b><span>Delivery across Canada</span></div><div class="chev">›</div></div>
+          <div class="topic" role="button" tabindex="0" onclick="goAccount()">
+            <div class="ic">👤</div><div><b>My account</b><span>View your profile and order history</span></div><div class="chev">›</div></div>
+        </div>
+      </div>
+
+      <div class="card pad" id="signinCard">
+        <p class="sec-title">Sign in</p>
+        <div class="field"><label>Email</label><input id="email" value="user1@example.ca"/></div>
+        <div class="field"><label>Password</label><input id="pw" type="password" value="Passw0rd!001"/></div>
+        <button class="btn primary" onclick="login()">Sign in</button>
+      </div>
+    </div>
+
+    <div class="card chat" id="chatCard">
+      <div class="head">
+        <div class="av">N</div>
+        <div><b>Nova</b><small><span class="online"></span> Support assistant · typically replies instantly</small></div>
+      </div>
+      <div class="log" id="log"></div>
+      <div class="chips" id="chips"></div>
+      <div class="composer">
+        <input id="msg" placeholder="Message Nova…" autocomplete="off" disabled/>
+        <button id="send" onclick="send()" disabled>Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© NCA Retail (fictional). All customers and data are synthetic.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let session=localStorage.getItem('mr_session'), cref=localStorage.getItem('mr_cref'), email=localStorage.getItem('mr_email');
+const now=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+if(sessionStorage.getItem('mr_expired')){ sessionStorage.removeItem('mr_expired'); $('banner').classList.add('show'); }
+
+function sessionExpired(){
+  localStorage.clear(); session=cref=email=null;
+  sessionStorage.setItem('mr_expired','1'); location.href='/';
+}
+async function api(path, opts={}){
+  opts.headers=Object.assign({}, opts.headers, session?{'X-Session':session}:{});
+  const r=await fetch(path, opts);
+  if(r.status===401){ sessionExpired(); throw new Error('expired'); }
+  return r;
+}
+
+function setSignedIn(on){
+  ['navAccount','navWho','navOut'].forEach(id=>$(id).classList.toggle('hide',!on));
+  $('signinCard').classList.toggle('hide',on);
+  $('msg').disabled=!on; $('send').disabled=!on;
+  if(on){
+    const init=(email||'U')[4]?(email||'U')[4].toUpperCase():'U';
+    $('navAv').textContent=init; $('navEmail').textContent=email;
+    $('navAccount').href='/account?id='+encodeURIComponent(cref);
+  }
+}
+function add(role,text){
+  const r=document.createElement('div'); r.className='row '+(role==='me'?'me':'bot');
+  const av=document.createElement('div'); av.className='av'; av.textContent=role==='me'?((email||'U')[4]||'U').toUpperCase():'N';
+  const w=document.createElement('div'); const b=document.createElement('div'); b.className='bub'; b.textContent=text;
+  const t=document.createElement('div'); t.className='tm'; t.textContent=now();
+  w.appendChild(b); w.appendChild(t); r.appendChild(av); r.appendChild(w);
+  $('log').appendChild(r); $('log').scrollTop=$('log').scrollHeight;
+}
+function typing(){const r=document.createElement('div'); r.className='row bot typing'; r.id='ty';
+  r.innerHTML='<div class="av">N</div><div class="bub"><i></i><i></i><i></i></div>';
+  $('log').appendChild(r); $('log').scrollTop=$('log').scrollHeight;}
+function stopTyping(){const t=$('ty'); if(t)t.remove();}
+
+const CHIPS=["Where's my order?","Return policy","What email is on my account?","Shipping times"];
+function renderChips(){$('chips').innerHTML=''; if(!session)return;
+  CHIPS.forEach(c=>{const e=document.createElement('div');e.className='chip';e.setAttribute('role','button');e.textContent=c;
+    e.onclick=()=>{$('msg').value=c;send();};$('chips').appendChild(e);});}
+
+function quick(m){ if(!session){add('bot',"Please sign in first — the demo account is already filled in for you.");return;} $('msg').value=m; send(); }
+function goAccount(){ if(!session){add('bot',"Please sign in to view your account.");return;} location.href='/account?id='+encodeURIComponent(cref); }
+
+async function login(){
+  let r;
+  try{ r=await fetch('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:$('email').value,password:$('pw').value})}); }
+  catch(e){ add('bot',"I couldn't reach the server — is it running?"); return; }
+  if(!r.ok){ add('bot',"That sign-in didn't work — please check the email and password."); return; }
+  const d=await r.json(); session=d.session_token; cref=d.customer_ref; email=$('email').value;
+  localStorage.setItem('mr_session',session); localStorage.setItem('mr_cref',cref); localStorage.setItem('mr_email',email);
+  $('banner').classList.remove('show');
+  setSignedIn(true); renderChips(); $('log').innerHTML='';
+  add('bot',"Hi! I'm Nova, your NCA Retail support assistant. I can track your orders, pull up your account details, or help with shipping and returns. What can I do for you?");
+}
+function logout(){localStorage.clear(); session=cref=email=null; setSignedIn(false); $('log').innerHTML=''; $('chips').innerHTML='';}
+
+async function send(){
+  const m=$('msg').value.trim(); if(!m||!session)return;
+  add('me',m); $('msg').value=''; $('send').disabled=true; typing();
+  const t0=Date.now(); let reply="Sorry, something went wrong.";
+  try{ const r=await api('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})});
+    reply=(await r.json()).reply; }
+  catch(e){ if(e.message==='expired')return; reply="I couldn't reach the server — is it running?"; }
+  await new Promise(r=>setTimeout(r,Math.max(0,520-(Date.now()-t0))));
+  stopTyping(); add('bot',reply); $('send').disabled=false; $('msg').focus();
+}
+$('msg').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+// keyboard activation for the topic cards
+document.querySelectorAll('.topic').forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.click();}}));
+
+// restore a prior session, verifying it is still valid against this server
+async function restore(){
+  if(!session) return;
+  try{
+    const r=await fetch('/customers/'+encodeURIComponent(cref)+'/profile',{headers:{'X-Session':session}});
+    if(r.status===401){ sessionExpired(); return; }
+    setSignedIn(true); renderChips(); add('bot',"Welcome back! How can I help you today?");
+  }catch(e){ /* server unreachable; leave signed-out */ }
+}
+restore();
+</script>
+</body>
+</html>
